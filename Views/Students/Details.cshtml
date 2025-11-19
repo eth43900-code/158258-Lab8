@@ -1,0 +1,54 @@
+﻿@model WebApplication1.Models.Student
+
+@{
+    ViewBag.Title = "Student Details";
+}
+
+<h2>Student Details</h2>
+
+<div>
+    <h4>Student Information</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            Student ID
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.ID)
+        </dd>
+
+        <dt>
+            Student Name
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Address)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Address)
+        </dd>
+
+        <dt>
+            Campus Name
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Campus.Name)
+        </dd>
+
+        <dt>
+            Campus ID
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.CampusID)
+        </dd>
+    </dl>
+</div>
+<p>
+    <div class="btn-group">
+        @Html.ActionLink("Edit", "Edit", new { id = Model.ID }, new { @class = "btn btn-warning" })
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-default" })
+    </div>
+</p>

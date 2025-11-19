@@ -1,0 +1,32 @@
+﻿@model IEnumerable<WebApplication1.Models.UniversityCampus>
+
+@{
+    ViewBag.Title = "University Campuses";
+}
+
+<h2>University Campuses</h2>
+
+<p>
+    @Html.ActionLink("Create New Campus", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.ID)</th>
+        <th>@Html.DisplayNameFor(model => model.Name)</th>
+        <th>Number of Students</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@Html.DisplayFor(modelItem => item.ID)</td>
+            <td>@Html.DisplayFor(modelItem => item.Name)</td>
+            <td>@Html.DisplayFor(modelItem => item.Students.Count)</td>
+            <td>
+                @Html.ActionLink("Details", "Details", new { id = item.ID }) |
+                @Html.ActionLink("View Students", "CampusStudents", "Students", new { campusId = item.ID }, null)
+            </td>
+        </tr>
+    }
+</table>

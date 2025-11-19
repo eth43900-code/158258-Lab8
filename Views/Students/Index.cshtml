@@ -1,0 +1,121 @@
+﻿@model IEnumerable<WebApplication1.Models.Student>
+
+@{
+    ViewBag.Title = "Students";
+}
+
+<h2>Students</h2>
+
+<!-- 简单搜索表单 - 使用 ViewBag -->
+@using (Html.BeginForm("Index", "Students", FormMethod.Get))
+{
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h4 class="panel-title">Search Filters</h4>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="searchName">Student Name</label>
+                        <input type="text" class="form-control" id="searchName" name="searchName"
+                               value="@ViewBag.SearchName" placeholder="Enter student name...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="searchAddress">Address Contains</label>
+                        <input type="text" class="form-control" id="searchAddress" name="searchAddress"
+                               value="@ViewBag.SearchAddress" placeholder="Enter address...">
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="campusId">Filter by Campus</label>
+                        @Html.DropDownList("campusId", (SelectList)ViewBag.CampusId, "All Campuses", new { @class = "form-control" })
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group" style="margin-top: 25px;">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                        @Html.ActionLink("Clear", "Index", null, new { @class = "btn btn-default" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <p>
+            @Html.ActionLink("Create New Student", "Create", null, new { @class = "btn btn-success" })
+            @Html.ActionLink("Advanced Search", "AdvancedSearch", null, new { @class = "btn btn-info" })
+            @Html.ActionLink("Show All Students", "Index", null, new { @class = "btn btn-default" })
+        </p>
+    </div>
+</div>
+
+<!-- 搜索结果统计 -->
+@if (!string.IsNullOrEmpty(ViewBag.SearchName) || !string.IsNullOrEmpty(ViewBag.SearchAddress) || ViewBag.SelectedCampusId != null)
+{
+    <div class="alert alert-info">
+        @if (Model.Any())
+        {
+            <strong>Found @Model.Count() student(s)</strong> ;
+}
+        else
+        {
+            <strong>No students found</strong>;
+}
+    </div>
+}
+
+<!-- 学生列表 -->
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>Student ID</th>
+            <th>Student Name</th>
+            <th>Address</th>
+            <th>Campus Name</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.ID)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Address)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Campus.Name)</td>
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            @Html.ActionLink("Edit", "Edit", new { id = item.ID }, new { @class = "btn btn-warning" })
+                            @Html.ActionLink("Details", "Details", new { id = item.ID }, new { @class = "btn btn-info" })
+                        </div>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-muted">
+                    <i class="glyphicon glyphicon-info-sign"></i> No students found.
+                    @if (!string.IsNullOrEmpty(ViewBag.SearchName) || !string.IsNullOrEmpty(ViewBag.SearchAddress) || ViewBag.SelectedCampusId != null)
+                    {
+                        <span>Try adjusting your search criteria.</span>
+                    }
+                    else
+                    {
+                        <span>@Html.ActionLink("Create a new student", "Create") to get started.</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

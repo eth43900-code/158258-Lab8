@@ -1,0 +1,51 @@
+﻿@model IEnumerable<WebApplication1.Models.Student>
+
+@{
+    ViewBag.Title = "Students at " + ViewBag.CampusName;
+}
+
+<h2>Students at @ViewBag.CampusName</h2>
+
+<p>
+    @Html.ActionLink("Add New Student to this Campus", "Create", new { campusId = ViewBag.CampusId }, new { @class = "btn btn-success" })
+    @Html.ActionLink("Back to All Campuses", "Index", "UniversityCampuses", null, new { @class = "btn btn-default" })
+</p>
+
+@if (Model.Any())
+{
+    <div class="alert alert-info">
+        This campus has <strong>@Model.Count()</strong> student(s).
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Student Name</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.ID)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Address)</td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { id = item.ID }, new { @class = "btn btn-xs btn-warning" })
+                        @Html.ActionLink("Details", "Details", new { id = item.ID }, new { @class = "btn btn-xs btn-info" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-warning">
+        <strong>No students enrolled at this campus yet.</strong>
+        @Html.ActionLink("Add the first student", "Create", new { campusId = ViewBag.CampusId })
+    </div>
+}

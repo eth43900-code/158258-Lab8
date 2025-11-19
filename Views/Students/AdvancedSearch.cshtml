@@ -1,0 +1,133 @@
+﻿@model WebApplication1.Models.ViewModels.StudentSearchViewModel
+
+@{
+    ViewBag.Title = "Advanced Student Search";
+}
+
+<h2>Advanced Student Search</h2>
+<p class="text-muted">Use the form below to perform advanced searches with multiple criteria.</p>
+
+<hr />
+
+@using (Html.BeginForm("AdvancedSearch", "Students", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h4 class="panel-title">Search Criteria</h4>
+            </div>
+            <div class="panel-body">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SearchName, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.SearchName, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter student name..." } })
+                        @Html.ValidationMessageFor(model => model.SearchName, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SearchAddress, htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.SearchAddress, new { htmlAttributes = new { @class = "form-control", placeholder = "Enter address keyword..." } })
+                        @Html.ValidationMessageFor(model => model.SearchAddress, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SelectedCampusId, "Filter by Campus", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.SelectedCampusId, Model.Campuses, new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.SelectedCampusId, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="glyphicon glyphicon-search"></i> Search
+                        </button>
+                        @Html.ActionLink("Back to Simple Search", "Index", null, new { @class = "btn btn-default" })
+                        <button type="reset" class="btn btn-warning">Clear Form</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<!-- 搜索结果 -->
+@if (Model.SearchResults != null)
+{
+    if (Model.TotalResults > 0)
+    {
+        <div class="panel panel-success">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <i class="glyphicon glyphicon-ok"></i>
+                    Search Results: Found @Model.TotalResults student(s) matching your criteria
+                </h4>
+            </div>
+            <div class="panel-body">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Student Name</th>
+                            <th>Address</th>
+                            <th>Campus Name</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.SearchResults)
+                        {
+                            <tr>
+                                <td>@Html.DisplayFor(modelItem => item.ID)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Address)</td>
+                                <td>@Html.DisplayFor(modelItem => item.Campus.Name)</td>
+                                <td>
+                                    <div class="btn-group btn-group-sm">
+                                        @Html.ActionLink("Edit", "Edit", new { id = item.ID }, new { @class = "btn btn-warning" })
+                                        @Html.ActionLink("Details", "Details", new { id = item.ID }, new { @class = "btn btn-info" })
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else if (!string.IsNullOrEmpty(Model.SearchName) || !string.IsNullOrEmpty(Model.SearchAddress) || Model.SelectedCampusId.HasValue)
+    {
+        <div class="panel panel-warning">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <i class="glyphicon glyphicon-warning-sign"></i> No Results Found
+                </h4>
+            </div>
+            <div class="panel-body">
+                <p>No students found matching your search criteria. Please try:</p>
+                <ul>
+                    <li>Using different search terms</li>
+                    <li>Broadening your search criteria</li>
+                    <li>Checking for spelling errors</li>
+                </ul>
+            </div>
+        </div>
+    }
+}
+
+<div class="well well-sm">
+    <h5>Search Tips:</h5>
+    <ul class="list-unstyled">
+        <li><i class="glyphicon glyphicon-chevron-right"></i> Leave fields empty to ignore them in search</li>
+        <li><i class="glyphicon glyphicon-chevron-right"></i> Search is case-insensitive</li>
+        <li><i class="glyphicon glyphicon-chevron-right"></i> Use partial names or addresses for broader results</li>
+    </ul>
+</div>
